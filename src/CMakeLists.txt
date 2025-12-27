@@ -10,8 +10,11 @@ target_link_libraries(${PROJECT_NAME}
     glfw
     glad_gl
     linmath
-    m
 )
+
+if(UNIX)
+    target_link_libraries(${PROJECT_NAME} PRIVATE m)
+endif()
 
 target_include_directories(${PROJECT_NAME} PRIVATE 
     "${CMAKE_SOURCE_DIR}/include"
